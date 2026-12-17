@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+description: Loom32 transmit-only debug console on machine CSR 0x7d2
+compatible: "loom,csr-uart"
+include: uart-controller.yaml

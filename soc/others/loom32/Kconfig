@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+config SOC_LOOM32
+	select RISCV
+	select RISCV_PRIVILEGED
+	select RISCV_ISA_RV32I
+	select RISCV_ISA_EXT_M
+	select RISCV_ISA_EXT_A
+	select RISCV_ISA_EXT_C
+	select RISCV_ISA_EXT_ZICSR
+	select RISCV_ISA_EXT_ZIFENCEI
+	select INCLUDE_RESET_VECTOR
+
+config UART_LOOM_CSR
+	bool
+	default y
+	depends on SOC_LOOM32 && SERIAL && DT_HAS_LOOM_CSR_UART_ENABLED
+	select SERIAL_HAS_DRIVER

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+config SOC_LOOM32
+	bool
+
+config SOC
+	default "loom32" if SOC_LOOM32

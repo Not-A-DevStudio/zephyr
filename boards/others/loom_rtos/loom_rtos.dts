@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/dts-v1/;
+
+/ {
+	model = "LoomRtosTop";
+	compatible = "loom,rtos";
+	#address-cells = <1>;
+	#size-cells = <1>;
+	chosen {
+		zephyr,flash = &itcm;
+		zephyr,sram = &dtcm;
+		zephyr,console = &uart0;
+	};
+	uart0: serial {
+		compatible = "loom,csr-uart";
+		status = "okay";
+	};
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <10000000>;
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "riscv";
+			riscv,isa = "rv32imac_zicsr_zifencei";
+			reg = <0>;
+			clock-frequency = <10000000>;
+			hlic: interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				interrupt-controller;
+				#interrupt-cells = <1>;
+			};
+		};
+	};
+	itcm: flash@0 {
+		compatible = "soc-nv-flash";
+		reg = <0 0x8000>;
+	};
+	dtcm: memory@10000 {
+		compatible = "mmio-sram";
+		reg = <0x10000 0x8000>;
+	};
+	timer@200bff8 {
+		compatible = "riscv,machine-timer";
+		interrupts-extended = <&hlic 7>;
+		reg = <0x200bff8 8>, <0x2004000 8>;
+		reg-names = "mtime", "mtimecmp";
+	};
+};
